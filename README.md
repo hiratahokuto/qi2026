@@ -23,11 +23,12 @@ Movies are preview renders (draft quality).
 | File | What it computes |
 |---|---|
 | `simulations/jti/jti_simulation.py` | JTI of the PPKTP photon-pair source |
-| `simulations/dispersion/1_group_delay_mismatch.py` | Group-delay mismatch in the SFG crystal → effective gate width vs. crystal length |
-| `simulations/dispersion/2_effective_gate_waveform.py` | Effective gate waveform (Gaussian LO ⊛ walk-off rectangle). Uses 1 |
-| `simulations/dispersion/3_poster_plots.py` | Poster plots: residual GDD → LO pulse broadening, gate width and waveform (writes to `figs/`). Uses 1 and 2 |
+| `simulations/group_delay/1_group_delay_mismatch.py` | Group-delay mismatch in the SFG crystal → effective gate width vs. crystal length |
+| `simulations/group_delay/2_effective_gate_waveform.py` | Effective gate waveform (Gaussian LO ⊛ walk-off rectangle). Uses 1 |
+| `simulations/group_delay/3_gate_plots.py` | Poster plots of the gate width and gate waveform (writes to `figs/`). Uses 1 and 2 |
+| `simulations/gdd/gdd_pulse_broadening.py` | Residual GDD → LO pulse broadening, compensated by GCM + prism pair (poster plot, writes to `figs/`) |
 
-- The numbered scripts build on each other (1 → 2 → 3); keep them in the same folder.
+- Two independent calculations: **group delay** (`group_delay/`, numbered scripts build on each other 1 → 2 → 3) and **GDD** (`gdd/`, standalone).
 - Python 3 with `numpy`, `scipy`, `matplotlib`, `Pillow`. Run each script from its own folder.
 - Pulse-width model: τ(GDD) = τ₀ √(1 + (4 ln2 · GDD / τ₀²)²), Gaussian pulse, τ₀ = 71 fs (Fourier limit of the LO).
 - Sellmeier for PPMgSLT: Lim et al. (2013).
