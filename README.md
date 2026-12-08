@@ -6,6 +6,8 @@ QI2026 のポスター発表の補足資料です（量子もつれ光子対の 
 
 ## Movies
 
+▶ **Watch on your phone: https://hiratahokuto.github.io/qi2026/**
+
 | Movie | Shows |
 |---|---|
 | [`ppktp_double_pass_time_bins.mp4`](movies/ppktp_double_pass_time_bins.mp4) | Photon-pair generation in PPKTP by double-pass pumping → time bins in the JTI |
