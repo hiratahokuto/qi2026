@@ -1,0 +1,33 @@
+# qi2026
+
+Supplementary material for the **QI2026 poster**: ultrafast measurement of the joint temporal intensity (JTI) of entangled photon pairs, using **sum-frequency generation (SFG) as an optical time gate**.
+
+QI2026 のポスター発表の補足資料です（量子もつれ光子対の JTI を、SFG を光ゲートにして高い時間分解能で測る研究）。
+
+## Movies
+
+| Movie | Shows |
+|---|---|
+| [`ppktp_double_pass_time_bins.mp4`](movies/ppktp_double_pass_time_bins.mp4) | Photon-pair generation in PPKTP by double-pass pumping → time bins in the JTI |
+| [`single_photon_wavepacket_sfg_gate.mp4`](movies/single_photon_wavepacket_sfg_gate.mp4) | Measuring a single-photon wavepacket by sliding the LO gate in the SFG crystal (PPMgSLT) |
+| [`dispersion_compensation.mp4`](movies/dispersion_compensation.mp4) | Compensating the LO chirp (GCM + prism pair) with a live SHG-FROG screen |
+
+Movies are preview renders (draft quality).
+
+## Figures
+
+3D renderings of the setup used in the poster (`figures/`): photon-pair source (overview, 1st / 2nd pass close-ups) and SFG measurement system.
+
+## Simulations
+
+| File | What it computes |
+|---|---|
+| `simulations/jti/jti_simulation.py` | JTI of the PPKTP photon-pair source |
+| `simulations/dispersion/group_delay_mismatch.py` | Group-delay mismatch in the SFG crystal → effective gate width vs. crystal length |
+| `simulations/dispersion/effective_gate_waveform.py` | Effective gate waveform (Gaussian LO ⊛ walk-off rectangle) |
+| `simulations/dispersion/gdd_pulse_broadening_plots.py` | Poster plots: residual GDD → LO pulse broadening, gate width and waveform (writes to `figs/`) |
+
+- Python 3 with `numpy`, `scipy`, `matplotlib`, `Pillow`. Run each script from its own folder.
+- Pulse-width model: τ(GDD) = τ₀ √(1 + (4 ln2 · GDD / τ₀²)²), Gaussian pulse, τ₀ = 71 fs (Fourier limit of the LO).
+- Sellmeier for PPMgSLT: Lim et al. (2013).
+- Measured data (FROG traces, coincidence counts) are not included. Comments are mostly in Japanese.
