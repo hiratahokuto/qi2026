@@ -28,7 +28,7 @@ DT_FS = 0.1                    # 時間刻み [fs]（描画用に細かく）
 # ==========================================================
 
 HUB = Path(__file__).parent
-spec = importlib.util.spec_from_file_location("gd", HUB / "group_delay_mismatch.py")
+spec = importlib.util.spec_from_file_location("gd", HUB / "1_group_delay_mismatch.py")
 gd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gd)
 

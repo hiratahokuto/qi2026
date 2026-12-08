@@ -5,7 +5,7 @@
 - figs/gate_width_poster.png      : 結晶長と実効ゲート幅（群遅延差.py の計算。網掛けは手元の結晶 0〜1 mm、色は Blender の結晶）。gate_waveform と対
 - figs/lo_pulse_measured.png    : 実測の LO の時間波形（FROG、レーザーの出口と SLT の直前を重ねる）。chirp_broadening と対
                                   τ(GDD) = τ0 √(1 + (4 ln2 · GDD / τ0²)²)（ガウスパルスの式）
-実行: ~/.venvs/main/bin/python make_poster_plots.py
+実行: python 3_poster_plots.py
 """
 import importlib.util
 from pathlib import Path
@@ -38,7 +38,7 @@ def tag(ax, text, color=None):
     ax.set_axisbelow(True)
 
 
-spec = importlib.util.spec_from_file_location('eg', HERE / 'effective_gate_waveform.py')
+spec = importlib.util.spec_from_file_location('eg', HERE / '2_effective_gate_waveform.py')
 eg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(eg)
 gd = eg.gd
