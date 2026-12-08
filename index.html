@@ -3,48 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QI2026 Movies</title>
+<title>QI2026 Poster SE38</title>
+<meta name="description" content="High-time-resolution two-photon detection using dispersion-compensated sum-frequency generation. QUANTUM INNOVATION 2026, poster SE38.">
+<meta property="og:title" content="High-Time-Resolution Two-Photon Detection Using Dispersion-Compensated SFG">
+<meta property="og:description" content="QUANTUM INNOVATION 2026 · Poster SE38 · explainer movies, 3D setups and code">
+<meta property="og:image" content="https://hiratahokuto.github.io/qi2026/site/source_system_overview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #ffffff; --fg: #1f2328; --sub: #59636e; --line: #d1d9e0; --link: #0969da; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --sub: #9198a1; --line: #3d444d; --link: #4493f8; } }
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --fg: #14181f; --sub: #5a6472; --line: #e3e7ec;
+    --accent: #d62728; --accent2: #2457d6; --hero1: #0b1020; --hero2: #1b2550;
+    --shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0e14; --card: #131821; --fg: #e8ecf2; --sub: #9aa4b2; --line: #232b38;
+            --accent: #ff5a5f; --accent2: #6f9bff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); }
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif; line-height: 1.5; }
-  main { max-width: 880px; margin: 0 auto; padding: 20px 16px 40px; }
-  h1 { font-size: 1.35rem; margin: 0 0 4px; }
-  .lead { color: var(--sub); font-size: 0.95rem; margin: 0 0 20px; }
-  section { margin: 0 0 28px; }
-  h2 { font-size: 1.05rem; margin: 0 0 8px; }
-  video { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); background: #000; }
-  p { margin: 6px 0 0; color: var(--sub); font-size: 0.9rem; }
-  footer { border-top: 1px solid var(--line); padding-top: 12px; font-size: 0.85rem; color: var(--sub); }
-  a { color: var(--link); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6;
+         font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+  /* hero */
+  .hero { position: relative; color: #fff; overflow: hidden;
+          background: radial-gradient(1200px 500px at 80% -10%, rgba(214,39,40,.35), transparent 60%),
+                      radial-gradient(900px 500px at 0% 110%, rgba(36,87,214,.45), transparent 60%),
+                      linear-gradient(160deg, var(--hero1), var(--hero2)); }
+  .hero .wrap { padding-top: 28px; padding-bottom: 32px; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+           text-transform: uppercase; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+           padding: 4px 10px; border-radius: 999px; }
+  .badge b { color: #ffb3b4; }
+  .hero h1 { font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.2; font-weight: 800; margin: 14px 0 10px; letter-spacing: -.01em; }
+  .authors { font-size: .92rem; color: rgba(255,255,255,.85); margin: 0; }
+  .affil { font-size: .78rem; color: rgba(255,255,255,.6); margin: 4px 0 0; }
+  .hero-img { margin-top: 22px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .hero-img img { display: block; width: 100%; height: auto; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: .95rem; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  /* key numbers */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: -22px 0 0; position: relative; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; box-shadow: var(--shadow); text-align: center; }
+  .stat .v { font-size: clamp(1.25rem, 4.6vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; }
+  .stat .v small { font-size: .55em; font-weight: 600; color: var(--sub); }
+  .stat .k { font-size: .76rem; color: var(--sub); line-height: 1.35; margin-top: 2px; }
+  .stat.hl .v { color: var(--accent); }
+
+  .takeaway { margin: 22px 0 0; font-size: 1.02rem; }
+
+  /* sections */
+  section { padding: 34px 0 6px; }
+  .eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h2 { font-size: 1.4rem; margin: 4px 0 8px; letter-spacing: -.01em; }
+  .lead { color: var(--sub); margin: 0 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
+  .card video, .card img { display: block; width: 100%; height: auto; background: #000; }
+  .card img { background: #fff; }
+  .card .body { padding: 14px 16px 16px; }
+  .card h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  .card p { margin: 0; color: var(--sub); font-size: .93rem; }
+  .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+         padding: 2px 8px; border-radius: 6px; background: rgba(214,39,40,.12); color: var(--accent); margin-bottom: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid2 .card { margin-bottom: 0; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } .stats { gap: 8px; } }
+
+  .code { display: grid; gap: 10px; }
+  .code a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--card);
+            border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--fg); }
+  .code a:hover { border-color: var(--accent2); text-decoration: none; }
+  .code code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; color: var(--accent2); }
+  .code span { color: var(--sub); font-size: .86rem; text-align: right; }
+
+  ol.refs { padding-left: 1.4em; color: var(--sub); font-size: .86rem; }
+  footer { border-top: 1px solid var(--line); margin-top: 34px; padding: 20px 0 40px; color: var(--sub); font-size: .85rem; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Ultrafast JTI measurement with an SFG time gate</h1>
-  <p class="lead">QI2026 poster — explainer movies. Hokuto Hirata (The University of Electro-Communications)</p>
 
-  <section>
-    <h2>1. Photon-pair source: double-pass pumping of PPKTP</h2>
-    <video src="movies/ppktp_double_pass_time_bins.mp4" poster="movies/ppktp_double_pass_time_bins.jpg" controls playsinline preload="metadata"></video>
-    <p>Photon pairs generated in PPKTP on the 1st and 2nd pass form time bins in the JTI.</p>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Quantum Innovation 2026 · Poster <b>SE38</b> · Nagoya</span>
+    <h1>High-Time-Resolution Two-Photon Detection Using Dispersion-Compensated Sum-Frequency Generation</h1>
+    <p class="authors">Hokuto Hirata¹, Masahiro Yabuno², Hirotaka Terai², Shigehito Miki², and Ryosuke Shimizu¹</p>
+    <p class="affil">¹ The University of Electro-Communications · ² Advanced ICT Research Institute, NICT</p>
+    <div class="cta">
+      <a class="btn primary" href="#movies">▶ Watch the movies</a>
+      <a class="btn ghost" href="https://github.com/hiratahokuto/qi2026">Code on GitHub</a>
+    </div>
+    <div class="hero-img"><img src="site/source_system_overview.jpg" alt="3D rendering of the photon-pair source: double-pass pumped PPKTP"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" style="margin-top:18px">
+    <div class="stat"><div class="v">152 <small>fs</small></div><div class="k">time bins resolved</div></div>
+    <div class="stat hl"><div class="v">≤100 <small>± 9 fs</small></div><div class="k">single-photon IRF</div></div>
+    <div class="stat"><div class="v">116 <small>fs</small></div><div class="k">gate limit of 0.5 mm PPMgSLT</div></div>
+  </div>
+  <p class="takeaway">Single-photon detectors are limited to picoseconds by jitter. We use <b>sum-frequency generation (SFG) as a femtosecond optical gate</b>, compensate the dispersion of the gate pulse, and resolve the sub-ps <b>time bins</b> of entangled photon pairs.</p>
+
+  <section id="movies">
+    <div class="eyebrow">Movies</div>
+    <h2>How it works, in 3 short movies</h2>
+    <p class="lead">Tap ▶ to play. About 30–40 s each.</p>
+
+    <div class="card">
+      <video src="movies/ppktp_double_pass_time_bins.mp4" poster="movies/ppktp_double_pass_time_bins.jpg" controls playsinline preload="metadata"></video>
+      <div class="body"><span class="tag">No.2 · Source</span>
+        <h3>Entangled photon pairs with time bins</h3>
+        <p>Walk-off in PPKTP makes each photon a flat, rectangular wavepacket. On the way back, the 1st-pass photons meet the newly created ones and interfere, turning the two-photon distribution into a row of bins.</p></div>
+    </div>
+
+    <div class="card">
+      <video src="movies/dispersion_compensation.mp4" poster="movies/dispersion_compensation.jpg" controls playsinline preload="metadata"></video>
+      <div class="body"><span class="tag">No.3 (i) · Gate pulse</span>
+        <h3>Dispersion compensation</h3>
+        <p>Optics stretch the gate (LO) pulse with GDD ≈ +7000 fs². A GCM compensates it coarsely and a prism pair finely, bringing the LO toward its 71 fs Fourier limit (live SHG-FROG screen).</p></div>
+    </div>
+
+    <div class="card">
+      <video src="movies/single_photon_wavepacket_sfg_gate.mp4" poster="movies/single_photon_wavepacket_sfg_gate.jpg" controls playsinline preload="metadata"></video>
+      <div class="body"><span class="tag">No.3 (ii) · SFG gating</span>
+        <h3>Measuring a single-photon wavepacket</h3>
+        <p>Inside the PPMgSLT, a photon is up-converted only while it overlaps the short gate pulse — an ultrafast shutter scanned in delay. Walk-off in the crystal widens the gate.</p></div>
+    </div>
   </section>
 
-  <section>
-    <h2>2. Measuring a single-photon wavepacket with SFG (PPMgSLT)</h2>
-    <video src="movies/single_photon_wavepacket_sfg_gate.mp4" poster="movies/single_photon_wavepacket_sfg_gate.jpg" controls playsinline preload="metadata"></video>
-    <p>The LO gate slides over the single-photon wavepacket inside the SFG crystal.</p>
+  <section id="setup">
+    <div class="eyebrow">Setup</div>
+    <h2>3D views of the experiment</h2>
+    <p class="lead">Not to scale.</p>
+    <div class="grid2">
+      <div class="card"><img src="site/source_closeup_pass1.jpg" alt="1st pump pass in PPKTP" loading="lazy"><div class="body"><h3>Source · 1st pass</h3><p>Rectangular wavepackets: the two-photon distribution is a thin line.</p></div></div>
+      <div class="card"><img src="site/source_closeup_pass2.jpg" alt="2nd pump pass in PPKTP" loading="lazy"><div class="body"><h3>Source · 2nd pass</h3><p>Interference between the passes turns the line into bins.</p></div></div>
+    </div>
+    <div style="height:14px"></div>
+    <div class="card"><img src="site/measurement_system_overview.jpg" alt="SFG measurement system" loading="lazy"><div class="body"><h3>SFG measurement system</h3><p>Signal and idler are each gated by the LO in a PPMgSLT crystal; the up-converted photons are counted in coincidence.</p></div></div>
+    <div class="card"><img src="site/measurement_system_dc_side.jpg" alt="Measurement system with dispersion compensation, side view" loading="lazy"><div class="body"><h3>With dispersion compensation (side view)</h3><p>GCM and prism pair in the LO path.</p></div></div>
   </section>
 
-  <section>
-    <h2>3. Dispersion compensation of the LO</h2>
-    <video src="movies/dispersion_compensation.mp4" poster="movies/dispersion_compensation.jpg" controls playsinline preload="metadata"></video>
-    <p>The LO chirp is compensated with a GCM and a prism pair, monitored by SHG-FROG.</p>
+  <section id="code">
+    <div class="eyebrow">Code</div>
+    <h2>Simulations behind the poster</h2>
+    <div class="code">
+      <a href="https://github.com/hiratahokuto/qi2026/tree/main/simulations/jti"><code>simulations/jti/</code><span>JTI of the PPKTP source</span></a>
+      <a href="https://github.com/hiratahokuto/qi2026/tree/main/simulations/group_delay"><code>simulations/group_delay/</code><span>group-delay mismatch → gate width</span></a>
+      <a href="https://github.com/hiratahokuto/qi2026/tree/main/simulations/gdd"><code>simulations/gdd/</code><span>GDD → pulse broadening</span></a>
+    </div>
   </section>
 
-  <footer>Code, figures and simulations: <a href="https://github.com/hiratahokuto/qi2026">github.com/hiratahokuto/qi2026</a></footer>
+  <section id="refs">
+    <div class="eyebrow">References</div>
+    <ol class="refs">
+      <li>R. Trebino et al., Rev. Sci. Instrum. 68, 3277 (1997).</li>
+      <li>C. K. Hong, Z. Y. Ou, L. Mandel, PRL 59, 2044 (1987).</li>
+      <li>B. Korzh et al., Nat. Photon. 14, 250 (2020).</li>
+      <li>O. Kuzucu et al., PRL 101, 153602 (2008).</li>
+      <li>J.-P. W. MacLean et al., PRL 120, 053601 (2018).</li>
+      <li>R.-B. Jin et al., APL Photonics 6, 086104 (2021).</li>
+    </ol>
+  </section>
+
+  <footer>Acknowledgment: MEXT Q-LEAP JPMXS0118069242 · Movies are preview renders.</footer>
 </main>
 </body>
 </html>
