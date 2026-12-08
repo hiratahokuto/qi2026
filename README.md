@@ -1,27 +1,28 @@
 # QI2026 · Poster SE38
 
 **High-Time-Resolution Two-Photon Detection Using Dispersion-Compensated Sum-Frequency Generation**
+分散補償した和周波発生（SFG）による、高時間分解能の 2 光子検出
 
 Hokuto Hirata, Masahiro Yabuno, Hirotaka Terai, Shigehito Miki, and Ryosuke Shimizu
 (The University of Electro-Communications · NICT)
 
-▶ **[Watch the movies on your phone](https://hiratahokuto.github.io/qi2026/)**
+### ▶ [Open the movie page ／ 動画のページを開く](https://hiratahokuto.github.io/qi2026/)
 
-<a href="https://hiratahokuto.github.io/qi2026/"><img src="site/source_system_overview.jpg" alt="3D view of the photon-pair source" width="100%"></a>
+<a href="https://hiratahokuto.github.io/qi2026/#movies"><img src="assets/movies_banner.jpg" alt="Three explainer movies: 1 photon-pair source, 2 dispersion compensation, 3 SFG gate" width="100%"></a>
 
-## Movies
+1. **Photon-pair source** — time bins from double-pass pumping of PPKTP ／ 光源（時間ビンをもつ光子対）
+2. **Dispersion compensation** — GCM + prism pair shorten the gate pulse ／ 分散補償
+3. **SFG gate** — measuring a single-photon wavepacket in PPMgSLT ／ SFG ゲートで単一光子波束を測る
 
-- [Entangled photon pairs with time bins (PPKTP, double-pass pumping)](movies/ppktp_double_pass_time_bins.mp4)
-- [Measuring a single-photon wavepacket with SFG gating (PPMgSLT)](movies/single_photon_wavepacket_sfg_gate.mp4)
-- [Dispersion compensation of the gate pulse (GCM + prism pair)](movies/dispersion_compensation.mp4)
+## Folders ／ フォルダ
 
-## What's in this repository
-
-- `movies/` — the three explainer movies
-- `figures/` — 3D renderings of the source and the measurement system
-- `simulations/jti/` — JTI of the PPKTP photon-pair source
-- `simulations/group_delay/` — group-delay mismatch in the SFG crystal → effective gate width (run 1 → 2 → 3)
-- `simulations/gdd/` — residual GDD → pulse broadening (standalone)
+- `movies/` — the 3 movies (mp4) ／ 動画 3 本
+- `figures/` — 3D views of the setup (full-size png) ／ 実験系の 3D 図
+- `simulations/` — the calculations behind the poster ／ ポスターの計算
+  - `jti/` — JTI of the PPKTP source
+  - `group_delay/` — group-delay mismatch in the SFG crystal → gate width (run 1 → 2 → 3)
+  - `gdd/` — residual GDD → pulse broadening (standalone)
+- `index.html`, `assets/` — the movie page (GitHub Pages) ／ 動画のページ
 
 ## Notes
 
