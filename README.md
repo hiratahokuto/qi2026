@@ -8,11 +8,17 @@ Hokuto Hirata, Masahiro Yabuno, Hirotaka Terai, Shigehito Miki, and Ryosuke Shim
 
 ### ▶ [Open the movie page ／ 動画のページを開く](https://hiratahokuto.github.io/qi2026/)
 
-<a href="https://hiratahokuto.github.io/qi2026/#movies"><img src="assets/movies_banner.jpg" alt="Three explainer movies: 1 photon-pair source, 2 dispersion compensation, 3 SFG gate" width="100%"></a>
+#### ▶ 1. Photon-pair source ／ 光源（時間ビンをもつ光子対）
 
-1. **Photon-pair source** — time bins from double-pass pumping of PPKTP ／ 光源（時間ビンをもつ光子対）
-2. **Dispersion compensation** — GCM + prism pair shorten the gate pulse ／ 分散補償
-3. **SFG gate** — measuring a single-photon wavepacket in PPMgSLT ／ SFG ゲートで単一光子波束を測る
+<a href="https://hiratahokuto.github.io/qi2026/#movie-1"><img src="assets/play_ppktp_double_pass_time_bins.jpg" alt="Movie 1: photon-pair source" width="100%"></a>
+
+#### ▶ 2. Dispersion compensation ／ 分散補償
+
+<a href="https://hiratahokuto.github.io/qi2026/#movie-2"><img src="assets/play_dispersion_compensation.jpg" alt="Movie 2: dispersion compensation" width="100%"></a>
+
+#### ▶ 3. SFG gate ／ SFG ゲートで単一光子波束を測る
+
+<a href="https://hiratahokuto.github.io/qi2026/#movie-3"><img src="assets/play_single_photon_wavepacket_sfg_gate.jpg" alt="Movie 3: SFG gate" width="100%"></a>
 
 ## Folders ／ フォルダ
 
@@ -22,7 +28,7 @@ Hokuto Hirata, Masahiro Yabuno, Hirotaka Terai, Shigehito Miki, and Ryosuke Shim
   - `jti/` — JTI of the PPKTP source
   - `group_delay/` — group-delay mismatch in the SFG crystal → gate width (run 1 → 2 → 3)
   - `gdd/` — residual GDD → pulse broadening (standalone)
-- `index.html`, `assets/` — the movie page (GitHub Pages) ／ 動画のページ
+- `index.html`, `assets/` — the movie page (GitHub Pages) ／ 動画のページとその画像
 
 ## Notes
 

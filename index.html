@@ -7,7 +7,7 @@
 <meta name="description" content="High-time-resolution two-photon detection using dispersion-compensated sum-frequency generation. QUANTUM INNOVATION 2026, poster SE38.">
 <meta property="og:title" content="High-Time-Resolution Two-Photon Detection Using Dispersion-Compensated SFG">
 <meta property="og:description" content="QUANTUM INNOVATION 2026 · Poster SE38 · explainer movies, 3D setups and code">
-<meta property="og:image" content="https://hiratahokuto.github.io/qi2026/assets/movies_banner.jpg">
+<meta property="og:image" content="https://hiratahokuto.github.io/qi2026/assets/thumb_ppktp_double_pass_time_bins.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -44,7 +44,6 @@
   .affil { font-size: .78rem; color: rgba(255,255,255,.6); margin: 4px 0 0; }
   .hero-img { display: block; margin-top: 22px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
   .hero-img img { display: block; width: 100%; height: auto; }
-  .hint { margin: 8px 0 0; font-size: .82rem; color: rgba(255,255,255,.75); text-align: center; }
   .ja { margin: 6px 0 0; font-size: .9rem; color: rgba(255,255,255,.8); }
   .card .ja { color: var(--fg); font-size: .9rem; margin: 0 0 6px; font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -72,6 +71,8 @@
   .card video, .card img { display: block; width: 100%; height: auto; background: #000; }
   .card img { background: #fff; }
   .card .body { padding: 14px 16px 16px; }
+  .card .head { padding: 14px 16px 12px; }
+  .card .head .ja { margin: 0; }
   .card h3 { font-size: 1.05rem; margin: 0 0 4px; }
   .card p { margin: 0; color: var(--sub); font-size: .93rem; }
   .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -105,8 +106,7 @@
       <a class="btn ghost" href="#setup">Setup ／ 実験系</a>
       <a class="btn ghost" href="#code">Code ／ コード</a>
     </div>
-    <a class="hero-img" href="#movies"><img src="assets/movies_banner.jpg" alt="Three explainer movies: 1 photon-pair source, 2 dispersion compensation, 3 SFG gate"></a>
-    <p class="hint">▲ 3 short movies — tap to watch ／ 動画 3 本（タップで再生へ）</p>
+    
   </div>
 </header>
 
@@ -124,27 +124,27 @@
     <p class="lead">Tap ▶ to play. About 30–40 s each. ／ 仕組みを 3 本の短い動画で（各 30〜40 秒）</p>
 
     <div class="card" id="movie-1">
-      <video src="movies/ppktp_double_pass_time_bins.mp4" poster="assets/thumb_ppktp_double_pass_time_bins.jpg" controls playsinline preload="metadata"></video>
-      <div class="body"><span class="tag">Movie 1 · Poster No.2</span>
+      <div class="head"><span class="tag">Movie 1 · Poster No.2</span>
         <h3>Photon-pair source: time bins from double-pass pumping</h3>
-        <p class="ja">光源: PPKTP を往復で励起して、時間ビンをもつ光子対をつくる</p>
-        <p>Walk-off in PPKTP makes each photon a flat, rectangular wavepacket. On the way back, the 1st-pass photons meet the newly created ones and interfere, turning the two-photon distribution into a row of bins.</p></div>
+        <p class="ja">光源: PPKTP を往復で励起して、時間ビンをもつ光子対をつくる</p></div>
+      <video src="movies/ppktp_double_pass_time_bins.mp4" poster="assets/thumb_ppktp_double_pass_time_bins.jpg" controls playsinline preload="metadata"></video>
+      <div class="body"><p>Walk-off in PPKTP makes each photon a flat, rectangular wavepacket. On the way back, the 1st-pass photons meet the newly created ones and interfere, turning the two-photon distribution into a row of bins.</p></div>
     </div>
 
     <div class="card" id="movie-2">
-      <video src="movies/dispersion_compensation.mp4" poster="assets/thumb_dispersion_compensation.jpg" controls playsinline preload="metadata"></video>
-      <div class="body"><span class="tag">Movie 2 · Poster No.3 (i)</span>
+      <div class="head"><span class="tag">Movie 2 · Poster No.3 (i)</span>
         <h3>Dispersion compensation of the gate pulse</h3>
-        <p class="ja">分散補償: ゲート光（LO）のパルスを短く戻す</p>
-        <p>Optics stretch the gate (LO) pulse with GDD ≈ +7000 fs². A GCM compensates it coarsely and a prism pair finely, bringing the LO toward its 71 fs Fourier limit (live SHG-FROG screen).</p></div>
+        <p class="ja">分散補償: ゲート光（LO）のパルスを短く戻す</p></div>
+      <video src="movies/dispersion_compensation.mp4" poster="assets/thumb_dispersion_compensation.jpg" controls playsinline preload="metadata"></video>
+      <div class="body"><p>Optics stretch the gate (LO) pulse with GDD ≈ +7000 fs². A GCM compensates it coarsely and a prism pair finely, bringing the LO toward its 71 fs Fourier limit (live SHG-FROG screen).</p></div>
     </div>
 
     <div class="card" id="movie-3">
-      <video src="movies/single_photon_wavepacket_sfg_gate.mp4" poster="assets/thumb_single_photon_wavepacket_sfg_gate.jpg" controls playsinline preload="metadata"></video>
-      <div class="body"><span class="tag">Movie 3 · Poster No.3 (ii)</span>
+      <div class="head"><span class="tag">Movie 3 · Poster No.3 (ii)</span>
         <h3>SFG gate: measuring a single-photon wavepacket</h3>
-        <p class="ja">SFG ゲート: 結晶の中で単一光子波束を切り取って測る</p>
-        <p>Inside the PPMgSLT, a photon is up-converted only while it overlaps the short gate pulse — an ultrafast shutter scanned in delay. Walk-off in the crystal widens the gate.</p></div>
+        <p class="ja">SFG ゲート: 結晶の中で単一光子波束を切り取って測る</p></div>
+      <video src="movies/single_photon_wavepacket_sfg_gate.mp4" poster="assets/thumb_single_photon_wavepacket_sfg_gate.jpg" controls playsinline preload="metadata"></video>
+      <div class="body"><p>Inside the PPMgSLT, a photon is up-converted only while it overlaps the short gate pulse — an ultrafast shutter scanned in delay. Walk-off in the crystal widens the gate.</p></div>
     </div>
   </section>
 
