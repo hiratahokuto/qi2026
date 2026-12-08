@@ -1,37 +1,31 @@
-# qi2026
+# QI2026 · Poster SE38
 
-Supplementary material for the **QI2026 poster**: ultrafast measurement of the joint temporal intensity (JTI) of entangled photon pairs, using **sum-frequency generation (SFG) as an optical time gate**.
+**High-Time-Resolution Two-Photon Detection Using Dispersion-Compensated Sum-Frequency Generation**
 
-QI2026 のポスター発表の補足資料です（量子もつれ光子対の JTI を、SFG を光ゲートにして高い時間分解能で測る研究）。
+Hokuto Hirata, Masahiro Yabuno, Hirotaka Terai, Shigehito Miki, and Ryosuke Shimizu
+(The University of Electro-Communications · NICT)
+
+▶ **[Watch the movies on your phone](https://hiratahokuto.github.io/qi2026/)**
+
+<a href="https://hiratahokuto.github.io/qi2026/"><img src="site/source_system_overview.jpg" alt="3D view of the photon-pair source" width="100%"></a>
 
 ## Movies
 
-▶ **Watch on your phone: https://hiratahokuto.github.io/qi2026/**
+- [Entangled photon pairs with time bins (PPKTP, double-pass pumping)](movies/ppktp_double_pass_time_bins.mp4)
+- [Measuring a single-photon wavepacket with SFG gating (PPMgSLT)](movies/single_photon_wavepacket_sfg_gate.mp4)
+- [Dispersion compensation of the gate pulse (GCM + prism pair)](movies/dispersion_compensation.mp4)
 
-| Movie | Shows |
-|---|---|
-| [`ppktp_double_pass_time_bins.mp4`](movies/ppktp_double_pass_time_bins.mp4) | Photon-pair generation in PPKTP by double-pass pumping → time bins in the JTI |
-| [`single_photon_wavepacket_sfg_gate.mp4`](movies/single_photon_wavepacket_sfg_gate.mp4) | Measuring a single-photon wavepacket by sliding the LO gate in the SFG crystal (PPMgSLT) |
-| [`dispersion_compensation.mp4`](movies/dispersion_compensation.mp4) | Compensating the LO chirp (GCM + prism pair) with a live SHG-FROG screen |
+## What's in this repository
 
-Movies are preview renders (draft quality).
+- `movies/` — the three explainer movies
+- `figures/` — 3D renderings of the source and the measurement system
+- `simulations/jti/` — JTI of the PPKTP photon-pair source
+- `simulations/group_delay/` — group-delay mismatch in the SFG crystal → effective gate width (run 1 → 2 → 3)
+- `simulations/gdd/` — residual GDD → pulse broadening (standalone)
 
-## Figures
+## Notes
 
-3D renderings of the setup used in the poster (`figures/`): photon-pair source (overview, 1st / 2nd pass close-ups) and SFG measurement system.
-
-## Simulations
-
-| File | What it computes |
-|---|---|
-| `simulations/jti/jti_simulation.py` | JTI of the PPKTP photon-pair source |
-| `simulations/group_delay/1_group_delay_mismatch.py` | Group-delay mismatch in the SFG crystal → effective gate width vs. crystal length |
-| `simulations/group_delay/2_effective_gate_waveform.py` | Effective gate waveform (Gaussian LO ⊛ walk-off rectangle). Uses 1 |
-| `simulations/group_delay/3_gate_plots.py` | Poster plots of the gate width and gate waveform (writes to `figs/`). Uses 1 and 2 |
-| `simulations/gdd/gdd_pulse_broadening.py` | Residual GDD → LO pulse broadening, compensated by GCM + prism pair (poster plot, writes to `figs/`) |
-
-- Two independent calculations: **group delay** (`group_delay/`, numbered scripts build on each other 1 → 2 → 3) and **GDD** (`gdd/`, standalone).
 - Python 3 with `numpy`, `scipy`, `matplotlib`, `Pillow`. Run each script from its own folder.
-- Pulse-width model: τ(GDD) = τ₀ √(1 + (4 ln2 · GDD / τ₀²)²), Gaussian pulse, τ₀ = 71 fs (Fourier limit of the LO).
+- Pulse-width model: τ(GDD) = τ₀ √(1 + (4 ln2 · GDD / τ₀²)²), Gaussian, τ₀ = 71 fs.
 - Sellmeier for PPMgSLT: Lim et al. (2013).
-- Measured data (FROG traces, coincidence counts) are not included. Comments are mostly in Japanese.
+- Measured data are not included. Comments are mostly in Japanese. Movies are preview renders.
