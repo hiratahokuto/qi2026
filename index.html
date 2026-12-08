@@ -88,6 +88,14 @@
   .code code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; color: var(--accent2); }
   .code span { color: var(--sub); font-size: .86rem; text-align: right; }
 
+  .result { margin: 20px 0 4px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+            border-radius: 12px; padding: 12px 16px; box-shadow: var(--shadow); }
+  .result .k { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .result p { margin: 2px 0 0; }
+  .result .ja2 { color: var(--sub); font-size: .9rem; }
+  #movies { padding-top: 18px; }
+  .card .head h3 { margin: 0; }
+  .no { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--accent); margin-left: 4px; }
   ol.refs { padding-left: 1.4em; color: var(--sub); font-size: .86rem; }
   footer { border-top: 1px solid var(--line); margin-top: 34px; padding: 20px 0 40px; color: var(--sub); font-size: .85rem; }
 </style>
@@ -96,61 +104,43 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge">Quantum Innovation 2026 · Poster <b>SE38</b> · Nagoya</span>
+    <span class="badge">📍 Quantum Innovation 2026 · Poster <b>SE38</b></span>
     <h1>High-Time-Resolution Two-Photon Detection Using Dispersion-Compensated Sum-Frequency Generation</h1>
-    <p class="authors">Hokuto Hirata¹, Masahiro Yabuno², Hirotaka Terai², Shigehito Miki², and Ryosuke Shimizu¹</p>
-    <p class="affil">¹ The University of Electro-Communications · ² Advanced ICT Research Institute, NICT</p>
     <p class="ja">分散補償した和周波発生（SFG）による、高時間分解能の 2 光子検出</p>
-    <div class="cta">
-      <a class="btn primary" href="#movies">▶ Movies ／ 動画</a>
-      <a class="btn ghost" href="#setup">Setup ／ 実験系</a>
-      <a class="btn ghost" href="#code">Code ／ コード</a>
-    </div>
-    
+    <p class="authors" style="margin-top:12px">Hokuto Hirata¹, Masahiro Yabuno², Hirotaka Terai², Shigehito Miki², and Ryosuke Shimizu¹</p>
+    <p class="affil">¹ The University of Electro-Communications · ² Advanced ICT Research Institute, NICT</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="stats" style="margin-top:18px">
-    <div class="stat"><div class="v">152 <small>fs</small></div><div class="k">time bins resolved</div></div>
-    <div class="stat hl"><div class="v">≤100 <small>± 9 fs</small></div><div class="k">single-photon IRF</div></div>
-    <div class="stat"><div class="v">116 <small>fs</small></div><div class="k">gate limit of 0.5 mm PPMgSLT</div></div>
+  <div class="result">
+    <div class="k">Result ／ 結果</div>
+    <p>152 fs time bins resolved with a single-photon IRF <b>≤ 100 ± 9 fs</b></p>
+    <p class="ja2">152 fs の時間ビンを、1 光子の時間分解能 ≤ 100 ± 9 fs で分解</p>
   </div>
-  <p class="takeaway">Single-photon detectors are limited to picoseconds by jitter. We use <b>sum-frequency generation (SFG) as a femtosecond optical gate</b>, compensate the dispersion of the gate pulse, and resolve the sub-ps <b>time bins</b> of entangled photon pairs.</p>
 
   <section id="movies">
-    <div class="eyebrow">Movies</div>
-    <h2>How it works, in 3 short movies</h2>
-    <p class="lead">Tap ▶ to play. About 30–40 s each. ／ 仕組みを 3 本の短い動画で（各 30〜40 秒）</p>
-
     <div class="card" id="movie-1">
-      <div class="head"><span class="tag">Movie 1 · Poster No.2</span>
-        <h3>Photon-pair source: time bins from double-pass pumping</h3>
-        <p class="ja">光源: PPKTP を往復で励起して、時間ビンをもつ光子対をつくる</p></div>
+      <div class="head"><h3>▶ 1. Photon-pair source ／ 光源（時間ビンをもつ光子対）</h3></div>
       <video src="movies/ppktp_double_pass_time_bins.mp4" poster="assets/thumb_ppktp_double_pass_time_bins.jpg" controls playsinline preload="metadata"></video>
-      <div class="body"><p>Walk-off in PPKTP makes each photon a flat, rectangular wavepacket. On the way back, the 1st-pass photons meet the newly created ones and interfere, turning the two-photon distribution into a row of bins.</p></div>
+      <div class="body"><p>Walk-off in PPKTP makes each photon a flat, rectangular wavepacket. On the way back, the 1st-pass photons meet the newly created ones and interfere, turning the two-photon distribution into a row of bins. <span class="no">Poster No.2</span></p></div>
     </div>
 
     <div class="card" id="movie-2">
-      <div class="head"><span class="tag">Movie 2 · Poster No.3 (i)</span>
-        <h3>Dispersion compensation of the gate pulse</h3>
-        <p class="ja">分散補償: ゲート光（LO）のパルスを短く戻す</p></div>
+      <div class="head"><h3>▶ 2. Dispersion compensation ／ 分散補償</h3></div>
       <video src="movies/dispersion_compensation.mp4" poster="assets/thumb_dispersion_compensation.jpg" controls playsinline preload="metadata"></video>
-      <div class="body"><p>Optics stretch the gate (LO) pulse with GDD ≈ +7000 fs². A GCM compensates it coarsely and a prism pair finely, bringing the LO toward its 71 fs Fourier limit (live SHG-FROG screen).</p></div>
+      <div class="body"><p>Optics stretch the gate (LO) pulse with GDD ≈ +7000 fs². A GCM compensates it coarsely and a prism pair finely, bringing the LO toward its 71 fs Fourier limit. <span class="no">Poster No.3 (i)</span></p></div>
     </div>
 
     <div class="card" id="movie-3">
-      <div class="head"><span class="tag">Movie 3 · Poster No.3 (ii)</span>
-        <h3>SFG gate: measuring a single-photon wavepacket</h3>
-        <p class="ja">SFG ゲート: 結晶の中で単一光子波束を切り取って測る</p></div>
+      <div class="head"><h3>▶ 3. SFG gate ／ SFG ゲートで単一光子波束を測る</h3></div>
       <video src="movies/single_photon_wavepacket_sfg_gate.mp4" poster="assets/thumb_single_photon_wavepacket_sfg_gate.jpg" controls playsinline preload="metadata"></video>
-      <div class="body"><p>Inside the PPMgSLT, a photon is up-converted only while it overlaps the short gate pulse — an ultrafast shutter scanned in delay. Walk-off in the crystal widens the gate.</p></div>
+      <div class="body"><p>Inside the PPMgSLT, a photon is up-converted only while it overlaps the short gate pulse — an ultrafast shutter scanned in delay. Walk-off in the crystal widens the gate. <span class="no">Poster No.3 (ii)</span></p></div>
     </div>
   </section>
 
   <section id="setup">
-    <div class="eyebrow">Setup</div>
-    <h2>3D views of the experiment</h2>
+    <h2>📂 3D setup & code ／ 実験系の 3D 図とコード</h2>
     <p class="lead">Not to scale. ／ 実験系の 3D 図（縮尺は正確ではありません）</p>
     <div class="grid2">
       <div class="card"><img src="assets/source_closeup_pass1.jpg" alt="1st pump pass in PPKTP" loading="lazy"><div class="body"><h3>Source · 1st pass</h3><p>Rectangular wavepackets: the two-photon distribution is a thin line.</p></div></div>
@@ -162,8 +152,7 @@
   </section>
 
   <section id="code">
-    <div class="eyebrow">Code</div>
-    <h2>Simulations behind the poster</h2>
+    <h2>Code ／ コード</h2>
     <p class="lead">ポスターの数値・グラフを出した計算</p>
     <div class="code">
       <a href="https://github.com/hiratahokuto/qi2026/tree/main/simulations/jti"><code>simulations/jti/</code><span>JTI of the PPKTP source</span></a>
