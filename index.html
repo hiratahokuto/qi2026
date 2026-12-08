@@ -164,5 +164,17 @@
 
   <footer>Acknowledgment: MEXT Q-LEAP JPMXS0118069242 · Movies are preview renders.</footer>
 </main>
+<script data-goatcounter="https://hokutoqi2026.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // count the first play of each movie (GoatCounter event, no cookies)
+  document.querySelectorAll('.card[id^="movie-"] video').forEach(function (v) {
+    var id = v.closest('.card').id, sent = false;
+    v.addEventListener('play', function () {
+      if (sent || !window.goatcounter || !window.goatcounter.count) return;
+      sent = true;
+      window.goatcounter.count({ path: 'play-' + id, title: 'Play ' + id, event: true });
+    });
+  });
+</script>
 </body>
 </html>
