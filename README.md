@@ -20,13 +20,9 @@ Hokuto Hirata, Masahiro Yabuno, Hirotaka Terai, Shigehito Miki, and Ryosuke Shim
 
 <a href="https://hiratahokuto.github.io/qi2026/#movie-3"><img src="assets/play_single_photon_wavepacket_sfg_gate.jpg" alt="Movie 3: SFG gate" width="100%"></a>
 
-#### ▶ 4. Time resolution from the fringe ／ 縞の深さから時間分解能を読む
-
-<a href="https://hiratahokuto.github.io/qi2026/#movie-4"><img src="assets/play_fringe_time_resolution.jpg" alt="Movie 4: time resolution from the fringe" width="100%"></a>
-
 ## Folders ／ フォルダ
 
-- `movies/` — the 4 movies (mp4) ／ 動画 4 本
+- `movies/` — the 3 movies (mp4) ／ 動画 3 本
 - `figures/` — 3D views of the setup (full-size png) ／ 実験系の 3D 図
 - `simulations/` — the calculations behind the poster ／ ポスターの計算
   - `jti/` — JTI of the PPKTP source
